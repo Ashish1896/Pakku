@@ -63,13 +63,14 @@ object Modrinth : Platform(
 
                 else           -> return Err(ProjectTypeNotSupported(slug, projectType))
             },
-            side = when
-            {
-                serverSide == "required" && clientSide == "required" -> ProjectSide.BOTH
-                serverSide != "required" && clientSide == "required" -> ProjectSide.CLIENT
-                serverSide == "required" && clientSide != "required" -> ProjectSide.SERVER
-                else -> ProjectSide.BOTH
-            },
+                    side = when
+        {
+            serverSide == "required" && clientSide == "required" -> ProjectSide.BOTH
+            serverSide != "required" && clientSide == "required" -> ProjectSide.CLIENT
+            serverSide == "required" && clientSide != "required" -> ProjectSide.SERVER
+            serverSide == "Client and server" || clientSide == "Client and server" -> ProjectSide.BOTH
+            else -> ProjectSide.BOTH
+        },
             id = mutableMapOf(serialName to id),
             redistributable = license.id != "ARR",
             files = mutableSetOf(),
